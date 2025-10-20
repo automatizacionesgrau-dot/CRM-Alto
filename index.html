@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard CRM - ALTO Interiorismo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados para complementar Tailwind */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa; /* Un gris muy claro, estilo Google */
+        }
+
+        /* Animación de entrada para las tarjetas */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-card {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Estilos para las tarjetas de CRM interactivas */
+        .crm-card {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .crm-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        /* Estilo para el contenido expandible */
+        .expand-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .crm-card.expanded .expand-content {
+            max-height: 1000px; /* Un valor suficientemente grande */
+        }
+
+        .crm-card.expanded .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Efecto de gradiente sutil en el fondo del header */
+        .header-gradient {
+            background-image: linear-gradient(to right, #ffffff, #f1f3f5);
+        }
+
+        /* Estilo para la tarjeta de recomendación */
+        .recommendation-card {
+            background: linear-gradient(135deg, #e8f0fe, #d6e4ff); /* Gradiente azul claro, estilo Google */
+            border-left: 5px solid #4285F4; /* Acento de color de Google */
+        }
+
+        /* Estilos para la tabla comparativa */
+        .comparison-table-grid {
+            display: grid;
+            grid-template-columns: 1fr repeat(3, 1.5fr);
+            gap: 1px;
+            background-color: #dee2e6;
+            overflow: hidden;
+            border-radius: 0.75rem;
+        }
+        .comparison-table-grid > div {
+            background-color: white;
+            padding: 1rem 1.25rem;
+        }
+        .comparison-header {
+            background-color: #f1f3f5 !important;
+            font-weight: 700;
+        }
+
+        /* Responsividad para la tabla */
+        @media (max-width: 768px) {
+            .comparison-table-grid {
+                grid-template-columns: 1fr;
+            }
+            .comparison-header {
+                display: none;
+            }
+            .comparison-table-grid > div {
+                display: grid;
+                grid-template-columns: 1fr 2fr;
+                gap: 0.5rem;
+                border-bottom: 1px solid #dee2e6;
+            }
+            .comparison-table-grid .feature-title::before {
+                content: attr(data-label);
+                font-weight: 600;
+                margin-right: 1rem;
+            }
+             .comparison-table-grid .crm-name-mobile {
+                grid-column: 1 / -1;
+                font-size: 1.25rem;
+                font-weight: 700;
+                padding-top: 1rem;
+                padding-bottom: 0.5rem;
+                background-color: #f1f3f5;
+                margin: -1rem -1.25rem 0.5rem -1.25rem;
+                padding-left: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div id="dashboard" class="min-h-screen p-4 sm:p-6 lg:p-8">
+        
+        <!-- HEADER -->
+        <header class="header-gradient shadow-sm rounded-xl p-4 mb-8 flex items-center justify-between fade-in-card">
+            <h1 class="text-2xl sm:text-3xl font-bold text-black">
+                <span class="text-black">ALTO</span> Interiorismo
+            </h1>
+            <h2 class="hidden sm:block text-lg font-medium text-gray-500">Dashboard de Análisis de CRM</h2>
+        </header>
+
+        <main class="space-y-12">
+            
+            <!-- SECCIÓN DE CRMs -->
+            <section>
+                <h2 class="text-2xl font-bold mb-6 text-gray-700 fade-in-card" style="animation-delay: 0.1s;">Análisis de Plataformas CRM</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                    <!-- Card 1: Weeker -->
+                    <div class="crm-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer fade-in-card" style="animation-delay: 0.2s;" data-crm="weeker">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Weeker</h3>
+                                    <p class="text-blue-600 font-semibold">El Especialista para Arquitectura</p>
+                                </div>
+                                <div class="p-2 bg-blue-100 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-gray-600">Software de gestión diseñado específicamente por y para estudios de arquitectura, ingeniería e interiorismo.</p>
+                        </div>
+                        <div class="expand-content px-6">
+                            <div class="border-t border-gray-200 py-4 space-y-4">
+                                <!-- Ventajas -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-green-600">Ventajas</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Enfoque Total en Proyectos:</strong> Control de fases, tareas, horas y rentabilidad.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Flujo de Trabajo Intuitivo:</strong> Habla el mismo idioma del sector.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Gestión Financiera Integrada:</strong> Presupuestos, facturas y control de costes.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Visión 360º del Estudio:</strong> Paneles de carga de trabajo y estado de proyectos.</span></li>
+                                    </ul>
+                                </div>
+                                <!-- Inconvenientes -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-red-600">Inconvenientes</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-start"><span class="text-red-500 mr-2 mt-1">&#10007;</span><span><strong class="font-semibold">Menos Ecosistema:</strong> Menos integraciones nativas con apps generalistas.</span></li>
+                                        <li class="flex items-start"><span class="text-red-500 mr-2 mt-1">&#10007;</span><span><strong class="font-semibold">Curva de Aprendizaje:</strong> Requiere un periodo de adaptación.</span></li>
+                                    </ul>
+                                </div>
+                                 <!-- Info Adicional -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-gray-700">Costes y Puesta en Marcha</h4>
+                                    <p class="text-gray-600"><strong class="font-semibold">Precios:</strong> No públicos, planes personalizados bajo demo.</p>
+                                    <p class="text-gray-600"><strong class="font-semibold">Implementación:</strong> Estimación de 300€ a 1.500€ (pago único).</p>
+                                    <p class="text-gray-600"><strong class="font-semibold">Automatización:</strong> Muy probable vía API (a confirmar con proveedor).</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-4 text-center font-semibold text-gray-500 flex items-center justify-center">
+                            Ver detalles <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 arrow-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Zoho One -->
+                    <div class="crm-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer fade-in-card" style="animation-delay: 0.3s;" data-crm="zoho">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Zoho One</h3>
+                                    <p class="text-purple-600 font-semibold">El Ecosistema Modular</p>
+                                </div>
+                                <div class="p-2 bg-purple-100 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-gray-600">Ecosistema de +40 aplicaciones para construir un sistema a medida (CRM, Projects, Books, etc.).</p>
+                        </div>
+                        <div class="expand-content px-6">
+                            <div class="border-t border-gray-200 py-4 space-y-4">
+                                <!-- Ventajas -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-green-600">Ventajas</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Extrema Flexibilidad:</strong> Construyes tu sistema ideal, módulo a módulo.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Potente Automatización:</strong> Herramientas internas (Zoho Flow) y excelente integración.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Relación Potencia-Precio:</strong> Muy competitivo, arsenal de herramientas a precio razonable.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Escalabilidad:</strong> Crece con el estudio, activando módulos según necesidad.</span></li>
+                                    </ul>
+                                </div>
+                                <!-- Inconvenientes -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-red-600">Inconvenientes</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-start"><span class="text-red-500 mr-2 mt-1">&#10007;</span><span><strong class="font-semibold">Puede ser Abrumador:</strong> El exceso de apps requiere disciplina para usar solo lo necesario.</span></li>
+                                        <li class="flex items-start"><span class="text-red-500 mr-2 mt-1">&#10007;</span><span><strong class="font-semibold">Configuración Inicial:</strong> Requiere más tiempo para conectar y adaptar las apps.</span></li>
+                                    </ul>
+                                </div>
+                                <!-- Info Adicional -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-gray-700">Costes y Puesta en Marcha</h4>
+                                    <p class="text-gray-600"><strong class="font-semibold">Precios:</strong> Desde 37€/empleado/mes (plan anual para todos).</p>
+                                    <p class="text-gray-600"><strong class="font-semibold">Implementación:</strong> Entre 1.000€ y 5.000€ con un partner.</p>
+                                    <p class="text-gray-600"><strong class="font-semibold">Automatización:</strong> Excelente integración nativa y vía API.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-4 text-center font-semibold text-gray-500 flex items-center justify-center">
+                            Ver detalles <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 arrow-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Insightly -->
+                    <div class="crm-card bg-white rounded-2xl shadow-lg overflow-hidden cursor-pointer fade-in-card" style="animation-delay: 0.4s;" data-crm="insightly">
+                        <div class="p-6">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3 class="text-xl font-bold text-gray-900">Insightly</h3>
+                                    <p class="text-teal-600 font-semibold">El Híbrido CRM + Proyectos</p>
+                                </div>
+                                <div class="p-2 bg-teal-100 rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-gray-600">Solución que combina de forma nativa la gestión de clientes (CRM) con la gestión de proyectos.</p>
+                        </div>
+                        <div class="expand-content px-6">
+                            <div class="border-t border-gray-200 py-4 space-y-4">
+                                <!-- Ventajas -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-green-600">Ventajas</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Integración Nativa CRM-Proyectos:</strong> Visión unificada de clientes y proyectos.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Interfaz Visual y Sencilla:</strong> Más fácil de usar que otras soluciones complejas.</span></li>
+                                        <li class="flex items-start"><span class="text-green-500 mr-2 mt-1">&#10003;</span><span><strong class="font-semibold">Buenas Capacidades de Automatización:</strong> Permite flujos de trabajo e integraciones.</span></li>
+                                    </ul>
+                                </div>
+                                <!-- Inconvenientes -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-red-600">Inconvenientes</h4>
+                                    <ul class="space-y-2 text-gray-600">
+                                        <li class="flex items-start"><span class="text-red-500 mr-2 mt-1">&#10007;</span><span><strong class="font-semibold">Menos Potencia Financiera:</strong> Módulo de facturación no tan robusto.</span></li>
+                                        <li class="flex items-start"><span class="text-red-500 mr-2 mt-1">&#10007;</span><span><strong class="font-semibold">Precio por Módulos:</strong> Puede encarecerse rápidamente con funciones avanzadas.</span></li>
+                                    </ul>
+                                </div>
+                                 <!-- Info Adicional -->
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-gray-700">Costes y Puesta en Marcha</h4>
+                                    <p class="text-gray-600"><strong class="font-semibold">Precios:</strong> Desde 29$/usuario/mes.</p>
+                                    <p class="text-gray-600"><strong class="font-semibold">Implementación:</strong> Más sencilla, puede realizarse internamente.</p>
+                                    <p class="text-gray-600"><strong class="font-semibold">Automatización:</strong> Buena integración vía API.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-4 text-center font-semibold text-gray-500 flex items-center justify-center">
+                            Ver detalles <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 arrow-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN TABLA COMPARATIVA -->
+            <section class="fade-in-card" style="animation-delay: 0.5s;">
+                <h2 class="text-2xl font-bold mb-6 text-gray-700">Tabla Comparativa Rápida</h2>
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="comparison-table-grid">
+                        <!-- Headers (visibles en desktop) -->
+                        <div class="comparison-header">Característica</div>
+                        <div class="comparison-header text-blue-700">Weeker</div>
+                        <div class="comparison-header text-purple-700">Zoho One</div>
+                        <div class="comparison-header text-teal-700">Insightly</div>
+
+                        <!-- Fila 1: Ideal para -->
+                        <div class="font-semibold">Ideal para</div>
+                        <div data-label="Weeker"><span class="crm-name-mobile hidden">Weeker</span>Estudios que quieren una herramienta <strong class="text-blue-600">100% especializada</strong> y lista para usar.</div>
+                        <div data-label="Zoho One"><span class="crm-name-mobile hidden">Zoho One</span>Empresas que buscan <strong class="text-purple-600">máxima personalización</strong> y un ecosistema escalable.</div>
+                        <div data-label="Insightly"><span class="crm-name-mobile hidden">Insightly</span>Equipos que necesitan una solución <strong class="text-teal-600">sencilla e integrada</strong> de CRM y proyectos.</div>
+
+                        <!-- Fila 2: Ventaja Clave -->
+                        <div class="font-semibold">Ventaja Clave</div>
+                        <div data-label="Weeker"><span class="crm-name-mobile hidden">Weeker</span>Diseñado <strong class="text-blue-600">por y para</strong> interioristas/arquitectos.</div>
+                        <div data-label="Zoho One"><span class="crm-name-mobile hidden">Zoho One</span><strong class="text-purple-600">Flexibilidad total</strong> para construir vuestro propio sistema.</div>
+                        <div data-label="Insightly"><span class="crm-name-mobile hidden">Insightly</span><strong class="text-teal-600">Fusión nativa</strong> de la gestión de clientes y proyectos.</div>
+
+                        <!-- Fila 3: Inconveniente -->
+                        <div class="font-semibold">Inconveniente</div>
+                        <div data-label="Weeker"><span class="crm-name-mobile hidden">Weeker</span>Menos integraciones; precio no público.</div>
+                        <div data-label="Zoho One"><span class="crm-name-mobile hidden">Zoho One</span>Puede ser abrumador al inicio; requiere configuración.</div>
+                        <div data-label="Insightly"><span class="crm-name-mobile hidden">Insightly</span>Módulo financiero menos robusto; el precio escala rápido.</div>
+                        
+                        <!-- Fila 4: Precio (desde) -->
+                        <div class="font-semibold">Precio (desde)</div>
+                        <div data-label="Weeker"><span class="crm-name-mobile hidden">Weeker</span>Personalizado (solicitar demo)</div>
+                        <div data-label="Zoho One"><span class="crm-name-mobile hidden">Zoho One</span>37 €/usuario/mes (plan anual)</div>
+                        <div data-label="Insightly"><span class="crm-name-mobile hidden">Insightly</span>29 $/usuario/mes</div>
+
+                        <!-- Fila 5: Automatización -->
+                        <div class="font-semibold">Automatización (n8n)</div>
+                        <div data-label="Weeker"><span class="crm-name-mobile hidden">Weeker</span><span class="inline-flex items-center rounded-full bg-yellow-100 px-3 py-1 text-sm font-medium text-yellow-800">Probable vía API</span></div>
+                        <div data-label="Zoho One"><span class="crm-name-mobile hidden">Zoho One</span><span class="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">Excelente</span></div>
+                        <div data-label="Insightly"><span class="crm-name-mobile hidden">Insightly</span><span class="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-800">Buena</span></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- SECCIÓN RECOMENDACIÓN -->
+            <section class="fade-in-card" style="animation-delay: 0.6s;">
+                 <h2 class="text-2xl font-bold mb-6 text-gray-700">Recomendación Final del Experto</h2>
+                 <div class="recommendation-card rounded-2xl p-6 md:p-8 shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600 mr-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        <h3 class="text-2xl font-bold text-gray-800">Hoja de Ruta Sugerida</h3>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl font-bold">1</div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-gray-900">Contactar con Weeker inmediatamente.</h4>
+                                <p class="text-gray-700">Es la opción más lógica y directa. Al estar diseñado para vuestro sector, resolverá el 90% de las necesidades sin configuraciones tediosas. Si encaja, no busquéis más.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-400 text-white flex items-center justify-center text-xl font-bold">2</div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-gray-900">Evaluar Zoho One como Plan B.</h4>
+                                <p class="text-gray-700">Si Weeker no convence, Zoho es la navaja suiza que, bien configurada, se convertirá en el sistema nervioso central de vuestro estudio.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                           <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-200 text-blue-800 flex items-center justify-center text-xl font-bold">3</div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-gray-900">Considerar Insightly como Plan C.</h4>
+                                <p class="text-gray-700">Una buena alternativa si buscáis algo más sencillo que Zoho pero Weeker se os queda corto.</p>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const crmCards = document.querySelectorAll('.crm-card');
+            
+            crmCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    // Cierra otras tarjetas abiertas para enfocarse en una.
+                    // Comenta las siguientes 3 líneas si prefieres que se puedan abrir varias a la vez.
+                    crmCards.forEach(otherCard => {
+                        if (otherCard !== card) otherCard.classList.remove('expanded');
+                    });
+
+                    // Abre o cierra la tarjeta clickeada
+                    card.classList.toggle('expanded');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
